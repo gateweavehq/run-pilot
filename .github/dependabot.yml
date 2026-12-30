@@ -20,20 +20,5 @@ updates:
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]
     open-pull-requests-limit: 5
-
-  - package-ecosystem: npm
-    directory: /
-    schedule:
-      interval: weekly
-    cooldown:
-      default-days: 14
-    commit-message:
-      prefix: chore
-    groups:
-      dependencies:
-        patterns: ["*"]
-        update-types: [minor, patch]
-    ignore:
-      - dependency-name: "*"
-        update-types: ["version-update:semver-major"]
-    open-pull-requests-limit: 5
+  # No package entry: the repository has no dependencies, so Bun writes no bun.lock and Dependabot's
+  # bun updater would have nothing to read. Add a `bun` entry, as in growth, with the first one.
